@@ -1,0 +1,1118 @@
+<!doctype html>
+<html lang='zh-CN'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='theme-color' content='#f5f5ef'>
+<title>林间 · Trees & Tents</title>
+<style>
+:root{--bg:#f5f5ef;--ink:#263e35;--muted:#77877d;--green:#326b51;--light:#e4ede2;--yellow:#f7ce62;--orange:#d99a62;--blue:#57939a;--line:#e0e5db;--shadow:0 18px 65px #30472c09}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'PingFang SC','Microsoft YaHei',system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6da59a;outline-offset:4px}button{transition:background .18s,transform .18s}button:active{transform:translateY(1px)}
+.shell{max-width:1160px;margin:auto;padding:30px 42px 24px}.header{display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:21px;letter-spacing:2px}.brand-mark{display:grid;place-items:center;background:var(--green);color:#fff;width:40px;height:40px;border-radius:13px}.brand small{font-size:10px;color:var(--muted);display:block;letter-spacing:2.2px;font-weight:500;margin-top:3px}.header-right{display:flex;gap:10px;align-items:center}.pill{font-size:11px;border:1px solid #dce6d8;padding:8px 12px;border-radius:30px;display:flex;gap:7px;align-items:center;color:var(--green);background:#edf3e8}.dot{width:6px;height:6px;border-radius:50%;background:currentColor}.text-btn{border:0;background:transparent;color:var(--muted);padding:9px;font-size:12px}.text-btn:hover{color:var(--green);background:#e8eee2;border-radius:8px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;padding:35px 0 29px;gap:20px}.eyebrow{font-size:10px;letter-spacing:2.7px;color:var(--green);font-weight:650}.hero h1{font-size:34px;letter-spacing:-1px;margin:10px 0 10px;font-weight:650}.hero p{font-size:13px;color:var(--muted);margin:0;line-height:1.9}.hero-decoration{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;white-space:nowrap}.sun{height:42px;width:42px;border:1px solid #e9ca74;border-radius:50%;background:#f9e9b0;box-shadow:0 0 0 8px #f8f0d8}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:26px;align-items:start}.board-card{background:#fff;border:1px solid #e7e9e1;border-radius:24px;padding:26px 30px 22px;box-shadow:var(--shadow);position:relative}.gm-only{display:none!important}.gm-only.gm-shown{display:block!important}.primary-actions{display:flex;align-items:center;gap:10px}.side-action{border:1px solid #d5dfd0;background:#f7faf4;color:var(--green);border-radius:50px;padding:12px 18px;font-size:12px;font-weight:650;letter-spacing:1px}.side-action:hover{background:#edf3e8}.shell{max-width:1080px}.board-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}.level{display:flex;gap:11px;align-items:center;min-width:0}.level-label{font-size:9px;line-height:1.7;letter-spacing:1.5px;color:var(--muted)}.digits{font-family:ui-monospace,SFMono-Regular,monospace;font-size:24px;letter-spacing:4px;background:#edf1e9;padding:7px 10px;border-radius:9px;color:#41674b;font-variant-numeric:tabular-nums}.fail-nudge{font-size:13px;font-weight:650;letter-spacing:.4px;color:#c46b50;line-height:1.4;max-width:240px;opacity:0;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fail-nudge.show{animation:fail-nudge-cycle 5s ease forwards}@keyframes fail-nudge-cycle{0%{opacity:0;transform:translateY(6px)}10%{opacity:1;transform:translateY(0)}72%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-2px)}}.play-layout.shake,.grid.shake{animation:board-shake .55s cubic-bezier(.36,.07,.19,.97) both}@keyframes board-shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}.clock{font-size:12px;color:var(--muted);font-family:ui-monospace,monospace}.board-caption{font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;padding:16px 0 0;gap:12px}
+.play-layout{display:grid;grid-template-columns:45px minmax(0,1fr);grid-template-rows:45px minmax(0,auto);gap:8px}.corner{display:grid;place-items:center;font-size:10px;color:#9aaa99}.top-lights{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.left-lights{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;align-self:stretch;min-height:0}.light-group{min-width:0;min-height:0;overflow:hidden}.lamp-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;border-radius:6px}.lamps{display:flex;gap:3px}.tri{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid #e1e7dc}.tri.on{border-bottom-color:#779361}.lamp-count{font-size:9px;line-height:1.2;color:#98a38f;font-variant-numeric:tabular-nums}.lamp-box.met .lamp-count{color:#437c53}.lamp-box.over .lamp-count{color:#c46b50;font-weight:bold}.lamp-box.active{background:#edf2e6}.lamp-box.active:after{content:'';position:absolute;bottom:0;width:18px;height:3px;background:#e9c45c;border-radius:3px}.left-lights .lamp-box.active:after{bottom:auto;right:0;width:3px;height:18px}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:6px;aspect-ratio:1;width:100%}.cell{border:0;border-radius:10px;background:#f0f3eb;position:relative;display:grid;place-items:center;padding:0;min-width:0;min-height:0;width:100%;height:100%;overflow:visible;color:var(--green);touch-action:manipulation}.cell:hover{background:#e4ecdf}.cell.selected{box-shadow:inset 0 0 0 2px #d9b755}.cell.axis:not(.selected){background:#eaf0e2}.cell.tree{background:#e4eddf}.cell.tent{background:#f8e4c1;color:#aa713c}.cell.double{background:#dcebed;color:#467b82}.cell>svg,.cell>span:not(.bridge){position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.cell svg{width:64%;height:64%;max-width:64%;max-height:64%;pointer-events:none;display:block}.cell.mark:after{content:'·';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:1;color:#9aa992;pointer-events:none}.cell.bad{box-shadow:inset 0 0 0 2px #d17660}.cell.hint{animation:hint 1s ease-in-out infinite}.cell .piece-id{position:absolute;right:5px;bottom:3px;font-size:9px;opacity:.65}.cell .bridge{position:absolute;background:#dcebed;z-index:1;pointer-events:none}.bridge.right{right:-7px;width:14px;height:38%}.bridge.down{bottom:-7px;height:14px;width:38%}@keyframes hint{50%{box-shadow:inset 0 0 0 3px #e2b94e;background:#fff0c5}}
+.board-actions{margin:20px 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:17px;border-top:1px solid #edf0e7}.minor-actions{display:flex;gap:3px;flex-wrap:wrap}.confirm{border:0;background:var(--yellow);color:#554523;min-width:120px;padding:14px 22px;border-radius:50px;font-size:13px;font-weight:750;letter-spacing:2px;box-shadow:0 5px 0 #ddba5550}.confirm:hover{background:#f9d778}.status{min-height:47px;font-size:12px;line-height:1.7;padding-top:14px;color:var(--muted)}.status.error{color:#b35b46}.status.success{color:#347451}.sidebar{display:flex;flex-direction:column;gap:14px}.panel{background:#fff;border:1px solid #e5e8df;border-radius:20px;padding:20px;box-shadow:var(--shadow)}.panel-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px;font-size:13px;font-weight:650}.panel-title span{font-size:10px;font-weight:450;color:var(--muted);letter-spacing:1px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tool{background:#f7f8f3;border:1px solid #e8ebe2;border-radius:13px;padding:12px 6px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px}.tool svg{width:37px;height:32px;color:#b37a42}.tool[data-tool=double] svg{color:#54868c}.tool.active{border-color:#84a183;background:#edf3e8;box-shadow:0 0 0 1px #84a183}.tool small{font-size:9px;color:var(--muted)}.tool.tool-hidden,.rotate.tool-hidden{display:none!important}.tool.tool-arrive{animation:tool-arrive .55s cubic-bezier(.2,.9,.3,1.2)}@keyframes tool-arrive{0%{transform:scale(1.12);box-shadow:0 0 0 3px #e6b84e99}100%{transform:scale(1);box-shadow:none}}.unlock-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#263e3540;backdrop-filter:blur(5px);padding:24px;cursor:pointer}.unlock-overlay[hidden]{display:none!important}.unlock-card{background:#fff;border-radius:24px;padding:34px 46px 30px;text-align:center;box-shadow:0 28px 80px #30472c3d;max-width:360px;animation:unlock-card-in .45s ease both;cursor:default;pointer-events:auto}.unlock-overlay.leaving .unlock-card{animation:unlock-card-out .28s ease both}.unlock-icon{width:140px;height:78px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;gap:6px;opacity:0;transform:scale(.35) rotate(-8deg)}.unlock-overlay.playing .unlock-icon{animation:unlock-pop .75s cubic-bezier(.2,.9,.35,1.25) .15s both,unlock-idle 1.6s 1s ease-in-out infinite}.unlock-icon.fly{animation:unlock-fly .9s cubic-bezier(.45,0,.2,1) both!important}.unlock-icon.is-flying{position:fixed!important;z-index:90;margin:0!important;pointer-events:none;filter:drop-shadow(0 14px 28px #30472c40);will-change:transform,opacity}.unlock-overlay.dropping{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important}.win-overlay{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#263e3540;backdrop-filter:blur(5px);padding:24px;cursor:pointer;overflow:hidden}.win-overlay[hidden]{display:none!important}.win-overlay .unlock-card{position:relative;z-index:2}.win-icon{width:104px;height:72px;margin:0 auto 14px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(160deg,#eef5e6,#f8ecd0);box-shadow:inset 0 0 0 1px #e0e8d6;animation:win-icon-pop .7s cubic-bezier(.2,.9,.35,1.2) both}.win-icon svg{width:72px;height:40px;display:block}.win-overlay.playing .unlock-card{animation:unlock-card-in .5s ease both}.win-overlay.playing .win-icon{animation:win-icon-pop .75s cubic-bezier(.2,.9,.35,1.25) .05s both,win-bounce 1.2s .7s ease-in-out infinite}.confetti{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}.confetti-bit{position:absolute;top:-24px;width:10px;height:14px;border-radius:2px;opacity:.95;animation-name:confetti-fall;animation-timing-function:linear;animation-fill-mode:both}.confetti-bit.leaf{width:14px;height:10px;border-radius:12px 4px 12px 4px}.confetti-bit.circle{width:9px;height:9px;border-radius:50%}@keyframes win-icon-pop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}70%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes win-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes confetti-fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}8%{opacity:1}100%{opacity:.85;transform:translate3d(var(--x,0px),110vh,0) rotate(var(--r,360deg))}}.unlock-card strong{display:block;font-size:18px;letter-spacing:1px;color:var(--ink);margin-bottom:8px}.unlock-card p{margin:0;font-size:12px;line-height:1.8;color:var(--muted)}.unlock-tag{display:inline-block;margin-top:14px;font-size:10px;letter-spacing:2px;color:#a0783c;background:#f8ecd0;border-radius:999px;padding:6px 12px}.unlock-hint{margin-top:16px;font-size:12px;color:var(--green);font-weight:650;letter-spacing:1px;animation:unlock-hint 1.4s ease-in-out infinite}@keyframes unlock-card-in{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}@keyframes unlock-card-out{to{opacity:0;transform:translateY(-6px) scale(.98)}}@keyframes unlock-pop{0%{opacity:0;transform:scale(.35) rotate(-8deg)}70%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes unlock-idle{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.04) translateY(-4px)}}@keyframes unlock-hint{0%,100%{opacity:.55}50%{opacity:1}}@keyframes unlock-fly{0%{opacity:1;transform:scale(1)}100%{opacity:.15;transform:translate(var(--fly-x,0px),var(--fly-y,0px)) scale(.42)}}.rotate{width:100%;margin-top:9px;border:1px dashed #d7dfd1;border-radius:9px;background:transparent;color:var(--muted);font-size:11px;padding:9px}.stock{display:flex;justify-content:space-between;align-items:center;margin-top:19px;padding-top:16px;border-top:1px solid #edf0e8;font-size:11px;color:var(--muted)}.stock strong{font-family:ui-monospace,monospace;font-size:19px;color:var(--ink)}.stock-track{display:flex;gap:5px;margin-top:11px;flex-wrap:wrap}.stock-track i{height:5px;flex:1;background:#dce8d4;border-radius:3px}.stock-track i.used{background:#dca879}.stock-note{font-size:10px;line-height:1.8;color:#95a08f;margin:10px 0 0}.difficulty{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#f2f4ed;padding:4px;border-radius:10px}.difficulty button{border:0;background:transparent;border-radius:7px;padding:9px 2px;font-size:11px;color:var(--muted)}.difficulty button.active{background:white;color:var(--green);box-shadow:0 2px 7px #30472c0c}.new-game{width:100%;background:var(--green);color:white;border:0;border-radius:11px;padding:13px;margin-top:15px;font-size:12px}.new-game:hover{background:#285b44}.settings{font-size:11px;color:var(--muted);margin-top:13px}.settings summary{cursor:pointer}.settings label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.settings input{width:65px}.settings select{width:110px}.settings input,.settings select{border:1px solid var(--line);border-radius:6px;background:#fafbf7;padding:5px;color:var(--ink)}.rule{display:flex;align-items:flex-start;gap:10px;margin:13px 0;font-size:11px;line-height:1.9;color:var(--muted)}.rule b{font-weight:600;color:var(--ink)}.rule-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:7px;background:#edf2e6;color:#6b865c;flex-shrink:0;font-size:11px}.rules-panel{background:#eef2e7;border-color:#e5eadd;box-shadow:none;display:flex;flex-direction:column;min-height:0;overflow:hidden}.rules-panel .panel-title{margin-bottom:12px;flex-shrink:0}.rules-panel .rule{margin:10px 0;font-size:11px;line-height:1.75;gap:9px;flex-shrink:0}.rules-panel .rule-icon{width:22px;height:22px;font-size:10px}.rules-panel .rule:last-child{margin-bottom:0}.rules-panel .rules-body{flex:1 1 auto;min-height:0;overflow:auto}.rule:last-child{margin-bottom:0}.footer{display:flex;justify-content:space-between;gap:15px;padding-top:25px;color:#929d8b;font-size:10px;letter-spacing:1px}.engine{margin-top:22px;border:1px solid var(--line);border-radius:16px;padding:17px;background:#fff}.engine summary{cursor:pointer;font-size:12px;color:var(--green)}.engine p{font-size:11px;line-height:1.9;color:var(--muted)}.engine textarea{display:block;width:100%;min-height:170px;resize:vertical;background:#f6f8f2;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);font-family:ui-monospace,monospace;font-size:11px;line-height:1.6;margin:12px 0}.engine-actions{display:flex;gap:8px;flex-wrap:wrap}.engine-actions button{background:#edf2e7;border:0;border-radius:8px;padding:10px 13px;color:var(--green);font-size:11px}.engine-output{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.7;background:#f6f8f2;border-radius:10px;padding:12px}.veil{position:absolute;inset:0;z-index:5;border-radius:24px;background:#ffffffec;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backdrop-filter:blur(5px);text-align:center;padding:24px}.veil[hidden]{display:none}.spinner{width:31px;height:31px;border:3px solid #e4ebda;border-top-color:var(--green);border-radius:50%;animation:spin 1s linear infinite}.veil strong{font-size:15px}.veil small{color:var(--muted);font-size:11px;line-height:1.8}@keyframes spin{to{transform:rotate(360deg)}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(min-width:1000px){.board-card{padding:25px 35px 19px}.grid,.top-lights,.left-lights{gap:7px}.play-layout{gap:10px}.cell{border-radius:12px}}@media(max-width:850px){.shell{padding:22px}.workspace{grid-template-columns:minmax(0,1fr) 260px;gap:16px}.panel{padding:17px}.board-card{padding:20px 16px}.play-layout{grid-template-columns:34px 1fr;gap:5px}.grid,.top-lights,.left-lights{gap:4px}.hero h1{font-size:29px}.hero-decoration{display:none}.tri{border-left-width:3px;border-right-width:3px;border-bottom-width:6px}.bridge.right{right:-5px;width:10px}.bridge.down{bottom:-5px;height:10px}.board-actions{flex-wrap:wrap}.confirm{min-width:120px}}@media(max-width:640px){.shell{padding:18px 14px}.header{padding-bottom:18px}.brand{font-size:18px}.pill{font-size:9px;padding:7px 9px}.hero{padding:26px 5px 24px}.hero h1{font-size:28px}.hero p{font-size:12px}.workspace{grid-template-columns:1fr}.board-card{padding:21px 16px 15px}.sidebar{display:flex;flex-direction:column;gap:12px}.panel{padding:15px;border-radius:16px}.panel-title{font-size:12px}.panel-title span{font-size:9px}.tools{gap:6px}.tool{font-size:11px}.stock{font-size:10px}.stock-note{font-size:9px}.settings label{flex-wrap:wrap}.footer{font-size:9px;letter-spacing:0}.board-toolbar{margin-bottom:15px}.header-right .text-btn{display:none}.board-actions{flex-wrap:wrap}.primary-actions{width:100%;justify-content:flex-end}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class='shell'>
+<header class='header'><div class='brand'><div class='brand-mark' aria-hidden='true'>♧</div><div>林间<small>TREES & TENTS</small></div></div><div class='header-right'><div class='pill'><i class='dot'></i><span id='verifiedLabel'>等待验证</span></div><button class='text-btn' id='rulesButton'>玩法说明 ↗</button></div></header>
+<section class='hero'><div><div class='eyebrow'>A LITTLE SPACE TO THINK</div><h1>给每棵树，一个落脚点。</h1><p>循着灯光，在林间安放帐篷。慢一点，答案就在这里。</p></div><div class='hero-decoration'><span class='sun'></span><span>留一点空白<br><br>让思考自然发生</span></div></section>
+<div class='workspace'>
+<section class='board-card' aria-label='树与帐篷游戏区域'>
+<div class='board-toolbar'><div class='level'><div class='level-label'>LEVEL<br>关卡</div><div class='digits' id='levelNumber'>001</div><div class='fail-nudge' id='failNudge' role='status' aria-live='polite'></div></div><div class='clock'>◷ <span id='clock'>00:00</span></div></div>
+<div class='play-layout'><div class='corner' aria-hidden='true'>6 × 6</div><div class='top-lights' id='colLights' aria-label='列提示'></div><div class='left-lights' id='rowLights' aria-label='行提示'></div><div class='grid' id='grid' role='group' aria-label='6 行 6 列棋盘'></div></div>
+<div class='board-caption'><span id='selectionLabel'>选择一格，开始搭建</span><span>△ 亮灯数 = 帐篷格数</span></div>
+<div class='board-actions'><div class='minor-actions'><button class='text-btn' id='undoButton' title='Ctrl / ⌘ + Z'>↶ 撤销</button><button class='text-btn' id='hintButton'>✧ 提示</button><button class='text-btn' id='clearButton'>清空</button></div><div class='primary-actions'><button class='side-action' id='newGameButton'>新关卡</button><button class='confirm' id='confirmButton'>Done</button></div></div>
+<div class='status' id='status' role='status' aria-live='polite'>正在寻找一片只有一种答案的森林。</div>
+<div class='veil' id='veil'><div class='spinner'></div><strong id='loadingTitle'>正在布置森林</strong><small id='loadingDetail'>逐一检查树、帐篷与灯光，完成唯一解验证后开放棋盘。</small></div>
+</section>
+<aside class='sidebar'>
+<section class='panel'><div class='panel-title'>你的装备<span>EQUIPMENT</span></div><div class='tools'><button class='tool active' data-tool='single' aria-pressed='true'><span id='singleIcon'></span>单帐篷<small>占 1 格 · 按 1</small></button><button class='tool tool-hidden' id='doubleTool' data-tool='double' aria-pressed='false' aria-hidden='true' tabindex='-1'><span id='doubleIcon'></span>双帐篷<small>占 2 格 · 按 2</small></button><button class='tool' data-tool='mark' aria-pressed='false'><span style='font-size:26px;height:32px'>·</span>标记空地<small>不参与判题 · 按 3</small></button><button class='tool' data-tool='erase' aria-pressed='false'><span style='font-size:23px;height:32px'>⌫</span>移除<small>整件移除 · 按 4</small></button></div><button class='rotate tool-hidden' id='rotateButton' hidden>↻ 双帐篷：横向 · R 旋转</button><div class='stock'><span>通用帐篷池 · 剩余</span><strong id='stockNumber'>—</strong></div><div class='stock-track' id='stockTrack'></div><p class='stock-note' id='stockNote'>本阶段仅使用单帐篷。双帐篷将在后续关卡解锁。</p></section>
+<section class='panel gm-only' id='explorePanel' hidden><div class='panel-title'>下一片森林<span>EXPLORE · GM</span></div><div class='difficulty'><button class='active' data-difficulty='0'>漫步</button><button data-difficulty='1'>寻径</button><button data-difficulty='2'>远行</button></div><details class='settings'><summary>当前难度曲线（只读）</summary><label>树的数量<input id='treeCount' type='number' min='1' max='8' value='3' readonly></label><label>分布倾向<select id='distribution'><option value='balanced'>自然均衡</option><option value='spread'>分散布局</option><option value='edge'>靠近边缘</option></select></label><label>双帐篷比例<input id='doubleRatio' type='number' min='0' max='1' step='0.1' value='0' readonly></label></details><button class='new-game' id='newGameButtonGm'>生成新关卡 ↗</button><p class='stock-note'>难度按关卡号递进：1–10 仅单帐篷；11–20 树增多；21–40 单双混合；41–60 需横竖双帐篷；61+ 全要素组合。参数随关卡自动变化。</p></section>
+<section class='panel rules-panel' id='rulesPanel'><div class='panel-title'>林间约定<span>HOW TO PLAY</span></div><div class='rules-body'><div class='rule'><span class='rule-icon'>01</span><div><b>一树一篷，正交相邻。</b><br>双帐篷有一格挨着配对树即可；树之间可以相邻。</div></div><div class='rule'><span class='rule-icon'>02</span><div><b>帐篷之间，留出空隙。</b><br>不同帐篷不能接边或碰角。双帐篷内部两格除外。</div></div><div class='rule'><span class='rule-icon'>03</span><div><b>数格子，不是数件数。</b><br>每行每列的帐篷格数等于亮起的三角灯数。</div></div><div class='rule'><span class='rule-icon'>04</span><div><b>完成后，点 Done。</b><br>点击放置；双帐篷向右或向下延伸。右键移除，方向键移动选择。通关后点空白处进入下一关。</div></div></div></section>
+</aside></div>
+<details class='engine gm-only' id='enginePanel' hidden><summary>引擎工作台 · JSON 导出 / 全解枚举 · GM</summary><p>导出包含树布局、行列提示、完整配对标准解和供给数量。输入求解使用 trees: [[行,列],…]、ROW、COL；坐标从 1 开始。全解枚举区分不同树—帐篷配对，即使帐篷网格相同。求解不会移动输入中的树。超时只报告未完成，不会声称唯一。</p><textarea id='engineInput' aria-label='谜题 JSON 输入' spellcheck='false' placeholder='点击「导出当前关卡」获取输入格式'></textarea><div class='engine-actions'><button id='exportButton'>导出当前关卡</button><button id='solveButton'>枚举输入的全部解</button><button id='downloadButton'>下载 JSON</button></div><pre class='engine-output' id='engineOutput' aria-live='polite'>等待操作。</pre></details>
+<footer class='footer'><span>林间 / A QUIET LOGIC GAME</span><span>6 × 6 · 进度存本机 · 无需联网</span></footer>
+</main>
+<div class='unlock-overlay' id='unlockOverlay' hidden aria-hidden='true'><div class='unlock-card'><div class='unlock-icon' id='unlockIcon' aria-hidden='true'></div><strong>新装备 · 双帐篷</strong><p>一件占两格，只要有一格挨着树即可配对。<br>可横向或纵向放置，按 R 旋转方向。</p><div class='unlock-hint'>点击空白处，收下这件装备</div><div class='unlock-tag'>EQUIPMENT UNLOCKED</div></div></div>
+<div class='win-overlay' id='winOverlay' hidden aria-hidden='true'><div class='confetti' id='confetti' aria-hidden='true'></div><div class='unlock-card'><div class='win-icon' aria-hidden='true'><svg viewBox='0 0 88 48' width='64' height='36'><path d='M24 5 11 27h8l-5 7h20l-5-7h8Z' fill='#60784b'/><path d='M24 34v9' stroke='#8b7552' stroke-width='3.2' stroke-linecap='round'/><path d='M62 7 44 40h36Z' fill='#e6b84e'/><path d='m62 7 7 33H55Z' fill='#926e33'/><path d='M62 7v33' stroke='#fff5ce' stroke-width='1.6'/></svg></div><strong id='winTitle'>森林安顿好了</strong><p id='winDesc'>每棵树都有了自己的帐篷。</p><div class='unlock-hint'>点击空白处，进行下一关</div><div class='unlock-tag'>LEVEL CLEAR</div></div></div>
+<script>
+'use strict';
+function engineWorker(){
+  const N=6, ids=Array.from({length:36},(_,i)=>i), row=i=>Math.floor(i/6), col=i=>i%6;
+  const adjacent=(a,b)=>Math.abs(row(a)-row(b))+Math.abs(col(a)-col(b))===1;
+  const touching=(a,b)=>Math.abs(row(a)-row(b))<=1&&Math.abs(col(a)-col(b))<=1;
+  const near=ids.map(a=>ids.filter(b=>adjacent(a,b)));
+  const coord=i=>[row(i)+1,col(i)+1];
+  const shuffled=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  function failure(code,message){const e=new Error(message);e.code=code;throw e;}
+  function parse(raw){
+    if(!raw||!Array.isArray(raw.trees)||!Array.isArray(raw.ROW)||!Array.isArray(raw.COL))failure('INPUT','需要 trees、ROW 和 COL 数组。');
+    const trees=raw.trees.map(p=>{if(!Array.isArray(p)||p.length!==2||!p.every(v=>Number.isInteger(v)&&v>=1&&v<=6))failure('INPUT','树坐标必须是 [1..6, 1..6]。');return(p[0]-1)*6+p[1]-1;});
+    if(new Set(trees).size!==trees.length)failure('INPUT','树坐标不能重复。');
+    if(!trees.length)failure('INPUT','至少需要一棵树。');
+    for(const a of [raw.ROW,raw.COL])if(a.length!==6||!a.every(v=>Number.isInteger(v)&&v>=0&&v<=3))failure('R5','ROW / COL 必须各包含 6 个 0–3 的整数。');
+    if(raw.ROW.reduce((a,b)=>a+b,0)!==raw.COL.reduce((a,b)=>a+b,0))failure('R5','行提示与列提示总和不一致。');
+    return {trees,ROW:raw.ROW.slice(),COL:raw.COL.slice()};
+  }
+  function counts(pieces){const R=Array(6).fill(0),C=Array(6).fill(0);for(const p of pieces)for(const i of p){R[row(i)]++;C[col(i)]++;}return {R,C};}
+  function candidates(t,treeSet,R,C){
+    const found=new Map();
+    function add(cells){
+      cells=cells.slice().sort((a,b)=>a-b);
+      if(cells.some(i=>treeSet.has(i)))return;
+      const rr=Array(6).fill(0),cc=Array(6).fill(0);
+      for(const i of cells){rr[row(i)]++;cc[col(i)]++;}
+      if(rr.some((v,i)=>v>R[i])||cc.some((v,i)=>v>C[i]))return;
+      const halo=new Set();for(const i of cells)for(const j of ids)if(touching(i,j))halo.add(j);
+      found.set(cells.join(','),{cells,rr,cc,halo:Array.from(halo)});
+    }
+    for(const p of near[t]){add([p]);for(const q of near[p])add([p,q]);}
+    return Array.from(found.values());
+  }
+  function solve(puzzle,limit,deadline){
+    const {trees,ROW,COL}=puzzle,treeSet=new Set(trees);
+    const options=trees.map(t=>candidates(t,treeSet,ROW,COL));
+    const order=trees.map((_,i)=>i).sort((a,b)=>options[a].length-options[b].length);
+    const usedR=Array(6).fill(0),usedC=Array(6).fill(0),blocked=new Uint8Array(36),chosen=Array(trees.length);
+    const solutions=[];let nodes=0,stopped=false;
+    const total=ROW.reduce((a,b)=>a+b,0);
+    if(total<trees.length||total>trees.length*2||options.some(a=>!a.length))return {solutions,nodes,complete:true};
+    function fits(p){return !p.cells.some(i=>blocked[i])&&!p.rr.some((v,i)=>usedR[i]+v>ROW[i])&&!p.cc.some((v,i)=>usedC[i]+v>COL[i]);}
+    function search(depth,filled){
+      if(stopped)return;
+      nodes++;if((nodes&255)===0&&Date.now()>deadline)failure('TIMEOUT','搜索时限已到；未完成全解枚举，不能判定唯一性。');
+      const remaining=trees.length-depth,need=total-filled;
+      if(need<remaining||need>remaining*2)return;
+      if(depth===trees.length){
+        if(usedR.every((v,i)=>v===ROW[i])&&usedC.every((v,i)=>v===COL[i])){
+          solutions.push(chosen.map((p,i)=>({tree:trees[i],cells:p.cells.slice()})));
+          if(solutions.length>=limit)stopped=true;
+        }return;
+      }
+      let best=depth,bestOptions=null;
+      const maxR=Array(6).fill(0),maxC=Array(6).fill(0);
+      for(let k=depth;k<order.length;k++){
+        const available=options[order[k]].filter(fits);if(!available.length)return;
+        if(bestOptions===null||available.length<bestOptions.length){best=k;bestOptions=available;}
+        for(let r=0;r<6;r++)maxR[r]+=Math.max(...available.map(p=>p.rr[r]));
+        for(let c=0;c<6;c++)maxC[c]+=Math.max(...available.map(p=>p.cc[c]));
+      }
+      if(maxR.some((v,i)=>usedR[i]+v<ROW[i])||maxC.some((v,i)=>usedC[i]+v<COL[i]))return;
+      [order[depth],order[best]]=[order[best],order[depth]];
+      const index=order[depth];
+      for(const p of bestOptions){
+        chosen[index]=p;for(const i of p.halo)blocked[i]++;
+        for(let i=0;i<6;i++){usedR[i]+=p.rr[i];usedC[i]+=p.cc[i];}
+        search(depth+1,filled+p.cells.length);
+        for(let i=0;i<6;i++){usedR[i]-=p.rr[i];usedC[i]-=p.cc[i];}
+        for(const i of p.halo)blocked[i]--;
+        if(stopped)break;
+      }
+      [order[depth],order[best]]=[order[best],order[depth]];
+    }
+    search(0,0);return {solutions,nodes,complete:!stopped};
+  }
+  function serialize(puzzle,solution){
+    const board=Array(36).fill('.');for(const t of puzzle.trees)board[t]='T';
+    for(const p of solution)for(const i of p.cells)board[i]='A';
+    return {grid:Array.from({length:6},(_,r)=>board.slice(r*6,r*6+6).join('')),tents:solution.map((p,i)=>({id:i+1,type:p.cells.length===1?'single':'double',tree:coord(p.tree),cells:p.cells.map(coord)}))};
+  }
+  function inspect(puzzle,pieces,pool){
+    const errors=[],treeSet=new Set(puzzle.trees),occupied=new Map();
+    const add=(rule,message,cells=[])=>errors.push({rule,message,cells:cells.map(coord)});
+    if(!Number.isInteger(pool)||pool<puzzle.trees.length+1||pool>puzzle.trees.length+2)add('R6','帐篷池必须比所需帐篷件数多 1–2 件。');
+    if(pieces.length>pool)add('R6','已使用的帐篷超过供给数量。');
+    for(let k=0;k<pieces.length;k++){
+      const p=pieces[k];
+      if(!Array.isArray(p)||![1,2].includes(p.length)){add('R8','每件帐篷必须占 1 格或 2 格。');continue;}
+      if(p.some(i=>!Number.isInteger(i)||i<0||i>35)){add('R8','帐篷必须完整落在棋盘内。');continue;}
+      if(p.length===2&&!adjacent(p[0],p[1]))add('R8','双帐篷必须是正交相邻的两格。',p);
+      for(const i of p){
+        if(treeSet.has(i))add('R3','帐篷不能占用树所在的格子。',[i]);
+        if(occupied.has(i))add('R4','不同帐篷不能重叠。',[i]);
+        occupied.set(i,k);
+      }
+    }
+    if(errors.some(e=>e.rule==='R8'))return {valid:false,errors};
+    for(let a=0;a<pieces.length;a++)for(let b=a+1;b<pieces.length;b++){
+      if(pieces[a].some(i=>pieces[b].some(j=>touching(i,j))))add('R4','不同帐篷之间不能接边或碰角。',pieces[a].concat(pieces[b]));
+    }
+    const {R,C}=counts(pieces);
+    R.forEach((v,i)=>{if(v!==puzzle.ROW[i])add('R5',`第 ${i+1} 行应占 ${puzzle.ROW[i]} 格，实际 ${v} 格。`);});
+    C.forEach((v,i)=>{if(v!==puzzle.COL[i])add('R5',`第 ${i+1} 列应占 ${puzzle.COL[i]} 格，实际 ${v} 格。`);});
+    if(pieces.length!==puzzle.trees.length)add('R2',`需要与 ${puzzle.trees.length} 棵树一一配对，目前有 ${pieces.length} 件帐篷。`);
+    const edges=puzzle.trees.map(t=>pieces.map((p,i)=>p.some(c=>adjacent(t,c))?i:-1).filter(i=>i>=0));
+    const owner=Array(pieces.length).fill(-1);
+    function augment(t,seen){
+      for(const p of edges[t]){
+        if(seen.has(p))continue;seen.add(p);
+        if(owner[p]===-1||augment(owner[p],seen)){owner[p]=t;return true;}
+      }return false;
+    }
+    let matched=0;for(let t=0;t<puzzle.trees.length;t++)if(augment(t,new Set()))matched++;
+    if(matched!==puzzle.trees.length||matched!==pieces.length)add('R2','无法建立完整的一树一篷配对；请检查相邻关系。');
+    for(let i=0;i<pieces.length;i++)if(!puzzle.trees.some(t=>pieces[i].some(c=>adjacent(t,c))))add('R3',`第 ${i+1} 件帐篷没有正交相邻的树。`,pieces[i]);
+    return {valid:errors.length===0,errors,row_used:R,col_used:C,matching:errors.length?[]:owner.map((t,i)=>({tree:coord(puzzle.trees[t]),cells:pieces[i].map(coord)}))};
+  }
+  function sampleLayout(params){
+    const pieces=[],R=Array(6).fill(0),C=Array(6).fill(0);
+    const doubles=Math.round(params.tree_count*params.double_ratio);
+    const sizes=shuffled(Array.from({length:params.tree_count},(_,i)=>i<doubles?2:1));
+    const needMixOrient=!!params.require_mixed_double_orientation;
+    let hCount=0,vCount=0;
+    for(const size of sizes){
+      let placed=false;
+      for(let trial=0;trial<200;trial++){
+        const p=Math.floor(Math.random()*36);
+        let cells;
+        if(size===1){cells=[p];}
+        else{
+          let neighbors=near[p];
+          if(needMixOrient){
+            const preferVert=hCount>0&&vCount===0;
+            const preferHoriz=vCount>0&&hCount===0;
+            const filtered=neighbors.filter(q=>{
+              if(preferVert)return row(p)!==row(q);
+              if(preferHoriz)return col(p)!==col(q);
+              return true;
+            });
+            if(filtered.length)neighbors=filtered;
+          }
+          if(!neighbors.length)continue;
+          cells=[p,neighbors[Math.floor(Math.random()*neighbors.length)]];
+        }
+        if(pieces.some(old=>cells.some(a=>old.some(b=>touching(a,b)))))continue;
+        const next=counts(pieces.concat([cells]));
+        if(next.R.some(v=>v>3)||next.C.some(v=>v>3))continue;
+        cells=cells.slice().sort((a,b)=>a-b);
+        pieces.push(cells);
+        for(const i of cells){R[row(i)]++;C[col(i)]++;}
+        if(size===2){
+          if(row(cells[0])===row(cells[1]))hCount++;else vCount++;
+        }
+        placed=true;break;
+      }
+      if(!placed)return null;
+    }
+    if(needMixOrient&&doubles>=2&&!(hCount>0&&vCount>0))return null;
+    const occupied=new Set(pieces.flat()),trees=[],assigned=Array(pieces.length);
+    const available=pieces.map(p=>Array.from(new Set(p.flatMap(i=>near[i]))).filter(i=>!occupied.has(i)));
+    if(available.some(a=>!a.length))return null;
+    const order=pieces.map((_,i)=>i).sort((a,b)=>available[a].length-available[b].length);
+    function choose(depth){
+      if(depth===order.length)return true;
+      const k=order[depth];
+      const ranked=shuffled(available[k]).map(i=>{
+        let score=Math.random()*2;
+        if(params.distribution==='edge')score+=3-Math.min(row(i),col(i),5-row(i),5-col(i));
+        if(params.distribution==='spread'&&trees.length)score+=Math.min(...trees.map(t=>Math.abs(row(t)-row(i))+Math.abs(col(t)-col(i))))*.65;
+        return {i,score};
+      }).sort((a,b)=>b.score-a.score);
+      for(const {i} of ranked){
+        if(trees.includes(i))continue;
+        trees.push(i);assigned[k]=i;
+        if(choose(depth+1))return true;
+        trees.pop();
+      }return false;
+    }
+    if(!choose(0))return null;
+    return {trees:assigned,ROW:R,COL:C};
+  }
+  const issued=new Map();
+  function generate(params){
+    if(!params||!Number.isInteger(params.tree_count)||params.tree_count<1||params.tree_count>8)failure('INPUT','树数量必须是 1–8 的整数。');
+    if(!['balanced','spread','edge'].includes(params.distribution))failure('INPUT','不支持该树分布参数。');
+    if(typeof params.double_ratio!=='number'||!Number.isFinite(params.double_ratio)||params.double_ratio<0||params.double_ratio>1)failure('INPUT','双帐篷比例必须在 0–1 之间。');
+    const doubles=Math.round(params.tree_count*params.double_ratio);
+    if(params.require_mixed_tents){
+      if(doubles<1)failure('INPUT','该难度需要至少 1 顶双帐篷。');
+      if(doubles>=params.tree_count)failure('INPUT','该难度需要保留至少 1 顶单帐篷。');
+    }
+    if(params.require_mixed_double_orientation&&doubles<2)failure('INPUT','旋转关需要至少 2 顶双帐篷，才能同时出现横向与纵向。');
+    const started=Date.now(),deadline=started+22000;let attempts=0,totalNodes=0;
+    while(Date.now()<deadline){
+      attempts++;
+      const puzzle=sampleLayout(params);if(!puzzle)continue;
+      let result;
+      try{result=solve(puzzle,2,Math.min(deadline,Date.now()+800));}
+      catch(e){if(e.code==='TIMEOUT')continue;throw e;}
+      totalNodes+=result.nodes;
+      if(!result.complete||result.solutions.length!==1)continue;
+      const solution=result.solutions[0];
+      const doublePieces=solution.filter(p=>p.cells.length===2);
+      const singlePieces=solution.filter(p=>p.cells.length===1);
+      if(params.require_mixed_tents&&(!doublePieces.length||!singlePieces.length))continue;
+      if(params.require_mixed_double_orientation){
+        let h=0,v=0;
+        for(const p of doublePieces){
+          const [a,b]=p.cells;
+          if(Math.floor(a/6)===Math.floor(b/6))h++;else v++;
+        }
+        if(!h||!v)continue;
+      }
+      const pool=puzzle.trees.length+1+Math.floor(Math.random()*2);
+      const checked=inspect(puzzle,solution.map(p=>p.cells),pool);
+      if(!checked.valid)continue;
+      const id='forest-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+      const output={
+        id,size:6,trees:puzzle.trees.map(coord),ROW:puzzle.ROW.slice(),COL:puzzle.COL.slice(),
+        supply:{total:pool,required:puzzle.trees.length,extra:pool-puzzle.trees.length},
+        parameters:{...params},solution:serialize(puzzle,solution),
+        verification:{unique:true,complete:true,solution_count:1,attempts,nodes:totalNodes,elapsed_ms:Date.now()-started}
+      };
+      issued.set(id,{puzzle,solution,pool});
+      if(issued.size>20)issued.delete(issued.keys().next().value);
+      return output;
+    }
+    failure('GENERATION','在本次时限内没有找到通过唯一解验证的关卡。请减少树数量或调整双帐篷比例后重试。');
+  }
+  function readPieces(raw){
+    if(!Array.isArray(raw))failure('INPUT','pieces 必须是帐篷坐标数组。');
+    return raw.map(p=>{
+      if(!Array.isArray(p)||![1,2].includes(p.length))failure('INPUT','每件帐篷需提供 1 或 2 个坐标。');
+      return p.map(c=>{
+        if(!Array.isArray(c)||c.length!==2||!c.every(v=>Number.isInteger(v)&&v>=1&&v<=6))failure('INPUT','帐篷坐标必须是 [1..6, 1..6]。');
+        return(c[0]-1)*6+c[1]-1;
+      });
+    });
+  }
+  self.onmessage=function(event){
+    const message=event.data||{},requestId=message.requestId;
+    try{
+      let data;
+      if(message.type==='generate'){
+        data=generate(message.params);
+      }else if(message.type==='solve'){
+        const puzzle=parse(message.puzzle),started=Date.now();
+        const result=solve(puzzle,Infinity,started+15000);
+        data={complete:result.complete,unique:result.complete&&result.solutions.length===1,solution_count:result.solutions.length,nodes:result.nodes,elapsed_ms:Date.now()-started,solutions:result.solutions.map(s=>serialize(puzzle,s))};
+      }else if(message.type==='check'){
+        const saved=issued.get(message.levelId);
+        if(!saved)failure('LEVEL','此关卡不在当前引擎的已验证列表中，请重新生成。');
+        data=inspect(saved.puzzle,readPieces(message.pieces),saved.pool);
+      }else if(message.type==='register'){
+        const raw=message.level;
+        if(!raw||!raw.id||!Array.isArray(raw.trees)||!Array.isArray(raw.ROW)||!Array.isArray(raw.COL)||!raw.solution||!Array.isArray(raw.solution.tents))failure('INPUT','关卡存档不完整，无法注册。');
+        const puzzle={
+          trees:raw.trees.map(p=>(p[0]-1)*6+p[1]-1),
+          ROW:raw.ROW.slice(),
+          COL:raw.COL.slice()
+        };
+        const solution=raw.solution.tents.map(t=>({
+          tree:(t.tree[0]-1)*6+t.tree[1]-1,
+          cells:t.cells.map(c=>(c[0]-1)*6+c[1]-1)
+        }));
+        const pool=raw.supply&&Number.isInteger(raw.supply.total)?raw.supply.total:solution.length+1;
+        issued.set(raw.id,{puzzle,solution,pool});
+        data={id:raw.id,registered:true};
+      }else{
+        failure('INPUT','未知的引擎请求。');
+      }
+      self.postMessage({requestId,ok:true,data});
+    }catch(e){
+      self.postMessage({requestId,ok:false,error:{code:e.code||'ENGINE',message:e.message||'引擎执行失败。'}});
+    }
+  };
+}
+const $=id=>document.getElementById(id);
+const workerURL=URL.createObjectURL(new Blob(['('+engineWorker.toString()+')()'],{type:'text/javascript'}));
+const worker=new Worker(workerURL);
+URL.revokeObjectURL(workerURL);
+let requestSequence=0;
+const pending=new Map();
+function request(type,payload={}){
+  return new Promise((resolve,reject)=>{
+    const requestId=++requestSequence;pending.set(requestId,{resolve,reject});
+    try{worker.postMessage({requestId,type,...payload});}
+    catch(e){pending.delete(requestId);reject(e);}
+  });
+}
+worker.onmessage=event=>{
+  const message=event.data,entry=pending.get(message.requestId);if(!entry)return;
+  pending.delete(message.requestId);
+  if(message.ok)entry.resolve(message.data);
+  else{const error=new Error(message.error.message);error.code=message.error.code;entry.reject(error);}
+};
+worker.onerror=event=>{
+  const error=new Error(event.message||'本地计算引擎无法启动。');
+  for(const entry of pending.values())entry.reject(error);pending.clear();
+  $('veil').hidden=true;$('status').textContent=error.message;
+};
+let level=null,pieces=[],marks=new Set(),history=[],selected=-1,tool='single',vertical=false;
+let busy=false,won=false,levelIndex=0,startedAt=0,finishedAt=0,revision=0;
+let doubleUnlocked=false;
+let doubleUnlockPending=false;
+const presets=[{tree_count:4,double_ratio:.25},{tree_count:5,double_ratio:.4},{tree_count:6,double_ratio:.5}];
+const distributions=['balanced','spread','edge'];
+const difficultyStarts=[1,25,45];
+const difficultyNames=['漫步','寻径','远行'];
+function difficultyForLevel(n){
+  n=Math.max(1,Math.floor(Number(n)||1));
+  const base=(()=>{
+    if(n<=10){
+      return {tree_count:n<=5?3:4,distribution:'balanced',double_ratio:0,require_mixed_tents:false,require_mixed_double_orientation:false,label:'入门 · 仅单帐篷'};
+    }
+    if(n<=20){
+      return {tree_count:n<=14?4:n<=17?5:6,distribution:n<=15?'balanced':'spread',double_ratio:0,require_mixed_tents:false,require_mixed_double_orientation:false,label:'进阶 · 树变多，仍只用单帐篷'};
+    }
+    if(n<=40){
+      return {tree_count:n<=28?5:6,distribution:['balanced','spread','edge'][(n-21)%3],double_ratio:n<=30?0.25:0.35,require_mixed_tents:true,require_mixed_double_orientation:false,label:'双帐篷登场 · 单双混合'};
+    }
+    if(n<=60){
+      return {tree_count:n<=48?6:7,distribution:['spread','edge','balanced'][(n-41)%3],double_ratio:n<=50?0.4:0.5,require_mixed_tents:true,require_mixed_double_orientation:true,label:'旋转关 · 需要横竖双帐篷'};
+    }
+    return {tree_count:6+((n-61)%3),distribution:['balanced','spread','edge'][(n-61)%3],double_ratio:0.45+((n-61)%3)*0.05,require_mixed_tents:true,require_mixed_double_orientation:true,label:'组合关 · 全要素'};
+  })();
+  // 每 10 关一小节：第 3、8 关隐藏加压（不外显给玩家）
+  const posInArc=((n-1)%10)+1;
+  if(posInArc!==3&&posInArc!==8)return base;
+  const tree_count=Math.min(8,base.tree_count+1);
+  let double_ratio=base.double_ratio;
+  if(double_ratio>0)double_ratio=Math.min(0.7,Math.round((double_ratio+0.1)*100)/100);
+  // 单帐篷阶段用更分散；已引入双帐篷后用贴边增加约束
+  const distribution=double_ratio>0?'edge':'spread';
+  return {...base,tree_count,double_ratio,distribution};
+}
+function syncFormFromParams(params){
+  $('treeCount').value=String(params.tree_count);
+  $('doubleRatio').value=String(params.double_ratio);
+  if(distributions.includes(params.distribution))$('distribution').value=params.distribution;
+}
+const toCoord=i=>[Math.floor(i/6)+1,i%6+1];
+const toIndex=p=>(p[0]-1)*6+p[1]-1;
+const treeSVG="<svg viewBox='0 0 40 40' width='32' height='32' aria-hidden='true'><path d='M20 5 8 22h7l-5 7h20l-5-7h7Z' fill='#60784b'/><path d='M20 28v8' stroke='#8b7552' stroke-width='3' stroke-linecap='round'/></svg>";
+const tentSVG="<svg viewBox='0 0 40 36' width='32' height='32' aria-hidden='true'><path d='M20 5 3 31h34Z' fill='#e6b84e'/><path d='m20 5 7 26H13Z' fill='#926e33'/><path d='M20 5v26' stroke='#fff5ce' stroke-width='1.5'/></svg>";
+$('singleIcon').innerHTML=tentSVG;
+$('doubleIcon').innerHTML="<span style='display:flex'>"+tentSVG+tentSVG+'</span>';
+function setStatus(text){$('status').textContent=text;}
+const SAVE_KEY='linjian-forest-save-v1';
+function persist(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify({
+      version:1,
+      level,
+      levelIndex,
+      pieces,
+      marks:Array.from(marks),
+      history,
+      tool,
+      vertical,
+      doubleUnlocked,
+      doubleUnlockPending,
+      won,
+      startedAt,
+      finishedAt,
+      selected,
+      savedAt:Date.now()
+    }));
+  }catch(e){/* 本地存储不可用时忽略 */}
+}
+function loadSave(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return null;
+    const data=JSON.parse(raw);
+    if(!data||data.version!==1)return null;
+    return data;
+  }catch(e){return null;}
+}
+function markDifficultyButtons(levelNo){
+  const next=Math.max(1,levelNo||1);
+  let active=0;
+  for(let i=0;i<difficultyStarts.length;i++)if(next>=difficultyStarts[i])active=i;
+  document.querySelectorAll('[data-difficulty]').forEach(button=>{
+    button.classList.toggle('active',Number(button.dataset.difficulty)===active);
+  });
+}
+async function restoreSave(){
+  const save=loadSave();
+  if(!save)return false;
+  busy=true;
+  $('veil').hidden=false;
+  $('loadingTitle').textContent='正在恢复进度';
+  $('loadingDetail').textContent='从浏览器本地读取关卡与棋盘状态……';
+  try{
+    levelIndex=Number.isInteger(save.levelIndex)?save.levelIndex:0;
+    tool=['single','double','mark','erase'].includes(save.tool)?save.tool:'single';
+    vertical=!!save.vertical;
+    pieces=Array.isArray(save.pieces)?save.pieces:[];
+    marks=new Set(Array.isArray(save.marks)?save.marks:[]);
+    history=Array.isArray(save.history)?save.history:[];
+    won=!!save.won;
+    startedAt=Number(save.startedAt)||Date.now();
+    finishedAt=Number(save.finishedAt)||0;
+    selected=Number.isInteger(save.selected)?save.selected:-1;
+    doubleUnlocked=false;
+    doubleUnlockPending=false;
+    if(save.level&&save.level.id&&save.level.trees){
+      level=save.level;
+      await request('register',{level});
+      const params=(level.parameters&&level.parameters.tree_count)?level.parameters:difficultyForLevel(levelIndex);
+      syncFormFromParams(params);
+      doubleUnlocked=!!save.doubleUnlocked||!!save.doubleUnlockPending;
+      doubleUnlockPending=false;
+      if(tool==='double'&&!doubleUnlocked)tool='single';
+      $('levelNumber').textContent=String(levelIndex).padStart(3,'0');
+      $('verifiedLabel').textContent='唯一解已验证';
+      updateDoubleToolUI();
+      markDifficultyButtons(levelIndex);
+      setStatus(won
+        ?`已恢复第 ${String(levelIndex).padStart(3,'0')} 关（已完成）。可点 Done 再确认，或生成新关卡。`
+        :`已从本地恢复第 ${String(levelIndex).padStart(3,'0')} 关进度。`);
+    }else{
+      level=null;
+      syncFormFromParams(difficultyForLevel(levelIndex+1));
+      updateDoubleToolUI();
+      markDifficultyButtons(levelIndex+1);
+      setStatus('已恢复进度位置，点击「生成新关卡」继续。');
+    }
+    return true;
+  }catch(e){
+    level=null;
+    pieces=[];
+    marks=new Set();
+    history=[];
+    won=false;
+    setStatus('本地存档无法使用，开始新游戏。');
+    return false;
+  }finally{
+    busy=false;
+    $('veil').hidden=true;
+    render();
+  }
+}
+function snapshot(){return {pieces:pieces.map(p=>p.slice()),marks:Array.from(marks)};}
+function save(){history.push(snapshot());if(history.length>150)history.shift();}
+function changed(){revision++;won=false;finishedAt=0;render();}
+function updateClock(){
+  const el=$('clock');
+  if(!startedAt){el.textContent='00:00';return;}
+  const end=won&&finishedAt?finishedAt:Date.now();
+  const s=Math.max(0,Math.floor((end-startedAt)/1000));
+  el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function lightGroup(targets,actual,container,label){
+  const fragment=document.createDocumentFragment();
+  targets.forEach((target,i)=>{
+    const group=document.createElement('div');group.className='light-group';
+    group.style.cssText='display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:0';
+    group.setAttribute('aria-label',`第 ${i+1} ${label}：目标 ${target} 格，已放 ${actual[i]} 格`);
+    group.title=`目标 ${target} · 已放 ${actual[i]}`;
+    for(let j=0;j<3;j++){
+      const triangle=document.createElement('span');triangle.className='tri'+(j<target?' on':'');
+      triangle.style.opacity=j<target?'1':'.16';
+      if(j<target)triangle.style.borderBottomColor=actual[i]>target?'#c76b51':actual[i]===target?'#60784b':'#d7ae4f';
+      group.appendChild(triangle);
+    }fragment.appendChild(group);
+  });container.replaceChildren(fragment);
+}
+function render(){
+  const trees=new Set(level?level.trees.map(toIndex):[]),owners=new Map();
+  const R=Array(6).fill(0),C=Array(6).fill(0);
+  pieces.forEach((p,k)=>p.forEach(i=>{owners.set(i,k);R[Math.floor(i/6)]++;C[i%6]++;}));
+  const fragment=document.createDocumentFragment();
+  for(let i=0;i<36;i++){
+    const cell=document.createElement('button');cell.type='button';cell.className='cell';cell.dataset.index=String(i);
+    const occupied=owners.has(i),tree=trees.has(i);
+    if(tree)cell.classList.add('tree');
+    if(occupied)cell.classList.add('tent');
+    if(i===selected){cell.classList.add('selected');cell.style.outline='2px solid #60784b';cell.style.outlineOffset='-2px';}
+    cell.disabled=busy||!level;cell.tabIndex=i===(selected<0?0:selected)?0:-1;
+    cell.setAttribute('aria-label',`${Math.floor(i/6)+1} 行 ${i%6+1} 列，${tree?'树':occupied?'帐篷':marks.has(i)?'已标记空地':'空地'}`);
+    if(tree)cell.innerHTML=treeSVG;
+    else if(occupied){
+      cell.innerHTML=tentSVG;
+      const p=pieces[owners.get(i)];
+      if(p.length===2){
+        const other=p.find(n=>n!==i);
+        if(other===i+1&&Math.floor(other/6)===Math.floor(i/6)){const bridge=document.createElement('span');bridge.className='bridge right';cell.appendChild(bridge);}
+        if(other===i+6){const bridge=document.createElement('span');bridge.className='bridge down';cell.appendChild(bridge);}
+      }
+    }else if(marks.has(i)){cell.textContent='·';cell.style.fontSize='28px';}
+    fragment.appendChild(cell);
+  }
+  $('grid').replaceChildren(fragment);
+  lightGroup(level?level.COL:Array(6).fill(0),C,$('colLights'),'列');
+  lightGroup(level?level.ROW:Array(6).fill(0),R,$('rowLights'),'行');
+  $('selectionLabel').textContent=selected<0?'选择一格，开始搭建':`已选择 ${Math.floor(selected/6)+1} 行 ${selected%6+1} 列`;
+  $('stockNumber').textContent=level?String(level.supply.total-pieces.length):'—';
+  $('stockTrack').replaceChildren();
+  if(level)for(let i=0;i<level.supply.total;i++){
+    const unit=document.createElement('i');
+    unit.className=i<pieces.length?'stock-unit used':'stock-unit';
+    unit.style.cssText='display:inline-block;height:5px;flex:1;min-width:8px;border-radius:3px;margin-right:4px;background:'+(i<pieces.length?'#dca879':'#dce8d4');
+    $('stockTrack').appendChild(unit);
+  }
+  $('undoButton').disabled=busy||!history.length;
+  $('clearButton').disabled=busy||!level||(!pieces.length&&!marks.size);
+  $('confirmButton').disabled=busy||!level;
+  $('hintButton').disabled=busy||!level||won;
+  $('newGameButton').disabled=busy;
+  document.querySelectorAll('[data-tool]').forEach(button=>{
+    const active=button.dataset.tool===tool;
+    button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+  });
+  $('rotateButton').textContent='↻ 双帐篷：'+(vertical?'纵向':'横向')+' · R 旋转';
+  updateDoubleToolUI();
+  updateClock();
+  alignRulesPanel();
+}
+function alignRulesPanel(){
+  const board=document.querySelector('.board-card');
+  const rules=$('rulesPanel');
+  if(!board||!rules)return;
+  rules.style.minHeight='';
+  const boardRect=board.getBoundingClientRect();
+  const rulesRect=rules.getBoundingClientRect();
+  if(boardRect.height<=0||rulesRect.height<=0)return;
+  const delta=boardRect.bottom-rulesRect.bottom;
+  if(Math.abs(delta)<1)return;
+  const next=Math.max(180,Math.round(rulesRect.height+delta));
+  rules.style.minHeight=next+'px';
+}
+function updateDoubleToolUI(){
+  const show=doubleUnlocked;
+  const doubleBtn=$('doubleTool');
+  if(doubleBtn){
+    doubleBtn.classList.toggle('tool-hidden',!show);
+    doubleBtn.hidden=!show;
+    doubleBtn.setAttribute('aria-hidden',String(!show));
+    doubleBtn.tabIndex=show?0:-1;
+  }
+  const rotateBtn=$('rotateButton');
+  if(rotateBtn){
+    rotateBtn.classList.toggle('tool-hidden',!show);
+    rotateBtn.hidden=!show;
+  }
+  const note=$('stockNote');
+  if(note){
+    note.textContent=show
+      ?'每件可选择单 / 双形态。装备比答案多 1–2 件，不必全部用完。'
+      :'本阶段仅使用单帐篷。双帐篷将在后续关卡解锁。';
+  }
+}
+function paramsAllowDouble(params){
+  return !!(params&&(Number(params.double_ratio)>0||params.require_mixed_tents||params.require_mixed_double_orientation));
+}
+function setDoubleUnlocked(allow,options={}){
+  const hold=!!options.hold;
+  const had=doubleUnlocked||doubleUnlockPending;
+  if(!allow){
+    doubleUnlocked=false;
+    doubleUnlockPending=false;
+    if(tool==='double')tool='single';
+    updateDoubleToolUI();
+    return false;
+  }
+  if(hold&&!doubleUnlocked){
+    doubleUnlockPending=true;
+    updateDoubleToolUI();
+    return !had;
+  }
+  doubleUnlocked=true;
+  doubleUnlockPending=false;
+  updateDoubleToolUI();
+  return !had;
+}
+function playDoubleUnlock(){
+  return new Promise(resolve=>{
+    const overlay=$('unlockOverlay'),icon=$('unlockIcon'),target=$('doubleTool');
+    const card=overlay?overlay.querySelector('.unlock-card'):null;
+    if(!overlay||!icon||!target){
+      doubleUnlocked=true;doubleUnlockPending=false;updateDoubleToolUI();
+      resolve();return;
+    }
+    // 图标回到卡片内，准备展示
+    if(card&&icon.parentElement!==card)card.insertBefore(icon,card.firstChild);
+    if(card)card.hidden=false;
+    icon.className='unlock-icon';
+    icon.removeAttribute('style');
+    icon.innerHTML="<span style='display:flex;gap:6px'>"+tentSVG+tentSVG+'</span>';
+    overlay.hidden=false;
+    overlay.setAttribute('aria-hidden','false');
+    overlay.classList.add('playing');
+    overlay.classList.remove('leaving','dropping');
+    overlay.style.background='';
+    overlay.style.backdropFilter='';
+    overlay.style.webkitBackdropFilter='';
+    let settled=false;
+    const cleanupTargetGhost=()=>{
+      target.style.visibility='';
+      target.style.opacity='';
+      target.style.pointerEvents='';
+    };
+    const parkIcon=()=>{
+      if(card&&icon.parentElement!==card)card.insertBefore(icon,card.firstChild);
+      icon.className='unlock-icon';
+      icon.removeAttribute('style');
+    };
+    const finish=()=>{
+      if(settled)return;
+      settled=true;
+      overlay.removeEventListener('click',onOverlayClick);
+      overlay.classList.remove('playing','leaving','dropping');
+      overlay.hidden=true;
+      overlay.setAttribute('aria-hidden','true');
+      overlay.style.background='';
+      overlay.style.backdropFilter='';
+      overlay.style.webkitBackdropFilter='';
+      parkIcon();
+      cleanupTargetGhost();
+      doubleUnlocked=true;
+      doubleUnlockPending=false;
+      updateDoubleToolUI();
+      target.classList.remove('tool-arrive');
+      resolve();
+    };
+    const flyToEquipment=()=>{
+      if(settled)return;
+      // 1) 记住图标当前位置，挪出提示层，避免被卡片/模糊盖住
+      const iconRect=icon.getBoundingClientRect();
+      document.body.appendChild(icon);
+      icon.className='unlock-icon is-flying';
+      icon.style.left=iconRect.left+'px';
+      icon.style.top=iconRect.top+'px';
+      icon.style.width=iconRect.width+'px';
+      icon.style.height=iconRect.height+'px';
+      // 2) 立刻去掉遮罩模糊，飞行过程清晰可见
+      if(card)card.hidden=true;
+      overlay.classList.add('leaving','dropping');
+      overlay.style.background='transparent';
+      overlay.style.backdropFilter='none';
+      overlay.style.webkitBackdropFilter='none';
+      // 3) 装备栏占位测量落点（仍不可见）
+      target.classList.remove('tool-hidden');
+      target.hidden=false;
+      target.style.visibility='hidden';
+      target.style.opacity='0';
+      target.style.pointerEvents='none';
+      const targetRect=target.getBoundingClientRect();
+      const dx=(targetRect.left+targetRect.width/2)-(iconRect.left+iconRect.width/2);
+      const dy=(targetRect.top+targetRect.height/2)-(iconRect.top+iconRect.height/2);
+      icon.style.setProperty('--fly-x',dx+'px');
+      icon.style.setProperty('--fly-y',dy+'px');
+      // 4) 无遮罩飞行 → 落点显示并回弹
+      icon.classList.add('fly');
+      window.setTimeout(()=>{
+        overlay.hidden=true;
+        overlay.setAttribute('aria-hidden','true');
+        cleanupTargetGhost();
+        doubleUnlocked=true;
+        doubleUnlockPending=false;
+        updateDoubleToolUI();
+        target.classList.add('tool-arrive');
+        parkIcon();
+        window.setTimeout(finish,280);
+      },820);
+    };
+    const onOverlayClick=event=>{
+      if(settled)return;
+      if(event.target.closest('.unlock-card'))return;
+      flyToEquipment();
+    };
+    overlay.addEventListener('click',onOverlayClick);
+  });
+}
+function chooseTool(next){
+  if(!['single','double','mark','erase'].includes(next))return;
+  if(next==='double'&&!doubleUnlocked)return;
+  tool=next;render();persist();
+}
+function rotate(){
+  if(!doubleUnlocked)return;
+  vertical=!vertical;render();persist();
+}
+function removeAt(index){
+  const owner=pieces.findIndex(p=>p.includes(index));
+  if(owner<0&&!marks.has(index))return false;
+  save();
+  if(owner>=0)pieces.splice(owner,1);
+  marks.delete(index);changed();persist();return true;
+}
+function act(index,erase=false){
+  if(busy||!level||index<0||index>=36)return;
+  selected=index;
+  if(won){render();setStatus('这片森林已经完成。可以生成新关卡，或撤销一步继续调整。');return;}
+  if(erase||tool==='erase'){
+    if(removeAt(index))setStatus('已移除。');else render();
+    return;
+  }
+  const trees=new Set(level.trees.map(toIndex));
+  if(trees.has(index)){render();setStatus('树的位置是固定的，请在旁边的空地搭建。');return;}
+  if(tool==='mark'){
+    if(pieces.some(p=>p.includes(index))){render();setStatus('请先移除这件帐篷，再标记空地。');return;}
+    save();if(marks.has(index))marks.delete(index);else marks.add(index);
+    changed();persist();setStatus('空地标记只帮助推理，不参与判题。');return;
+  }
+  const cells=[index];
+  if(tool==='double'){
+    if((vertical&&index>=30)||(!vertical&&index%6===5)){
+      render();setStatus('双帐篷超出边界了。试试旋转，或选择另一格。');return;
+    }
+    cells.push(index+(vertical?6:1));
+  }
+  if(cells.some(i=>trees.has(i))){render();setStatus('帐篷不能覆盖树。');return;}
+  if(cells.some(i=>pieces.some(p=>p.includes(i)))){
+    render();setStatus('这里已有帐篷。右键或使用移除工具可整件移除。');return;
+  }
+  if(pieces.length>=level.supply.total){render();setStatus('帐篷池已经用完，请先移除一件。');return;}
+  save();pieces.push(cells);cells.forEach(i=>marks.delete(i));changed();persist();
+  setStatus('已搭建。检查行列灯光，完成后点 Done。');
+}
+function undo(){
+  if(busy||!history.length)return;
+  const previous=history.pop();pieces=previous.pieces;marks=new Set(previous.marks);
+  changed();persist();setStatus('已撤销上一步。');
+}
+function clearBoard(){
+  if(busy||!level||(!pieces.length&&!marks.size))return;
+  save();pieces=[];marks.clear();changed();persist();setStatus('棋盘已清空，树与灯光保持不变。');
+}
+async function confirmBoard(){
+  if(busy||!level)return;
+  const checkedRevision=revision,checkedId=level.id;
+  busy=true;render();setStatus('正在检查配对与行列提示……');
+  let goNext=false;
+  try{
+    const result=await request('check',{levelId:checkedId,pieces:pieces.map(p=>p.map(toCoord))});
+    if(!level||level.id!==checkedId||revision!==checkedRevision)return;
+    if(result.valid){
+      won=true;finishedAt=Date.now();
+      const seconds=Math.floor((finishedAt-startedAt)/1000);
+      const timeText=`用时 ${Math.floor(seconds/60)} 分 ${seconds%60} 秒`;
+      setStatus(`森林安顿好了！每棵树都有自己的帐篷。${timeText}。`);
+      const nudge=$('failNudge');
+      if(nudge){nudge.classList.remove('show');nudge.textContent='';}
+      busy=false;render();
+      await playWinCelebration(`第 ${String(levelIndex).padStart(3,'0')} 关完成 · ${timeText}`);
+      goNext=true;
+    }else{
+      const messages=Array.from(new Set(result.errors.map(e=>e.message)));
+      setStatus(messages.slice(0,3).join(' ')+(messages.length>3?` 另有 ${messages.length-3} 项需要检查。`:''));
+      playBoardShake();
+      showFailNudge();
+    }
+  }catch(e){setStatus(e.message);}
+  finally{busy=false;render();persist();}
+  if(goNext)await newGame();
+}
+function spawnConfetti(layer){
+  if(!layer)return;
+  layer.replaceChildren();
+  const colors=['#326b51','#f7ce62','#d99a62','#57939a','#e4ede2','#60784b','#e6b84e','#c46b50'];
+  const shapes=['rect','leaf','circle','leaf','rect'];
+  for(let i=0;i<42;i++){
+    const bit=document.createElement('i');
+    bit.className='confetti-bit '+shapes[i%shapes.length];
+    bit.style.left=(Math.random()*100).toFixed(2)+'%';
+    bit.style.background=colors[i%colors.length];
+    bit.style.animationDelay=(Math.random()*0.5).toFixed(2)+'s';
+    bit.style.animationDuration=(1.7+Math.random()*1.5).toFixed(2)+'s';
+    bit.style.setProperty('--x',((Math.random()*2-1)*140).toFixed(1)+'px');
+    bit.style.setProperty('--r',(Math.random()*720-360).toFixed(0)+'deg');
+    layer.appendChild(bit);
+  }
+}
+function playWinCelebration(summary){
+  return new Promise(resolve=>{
+    const overlay=$('winOverlay'),layer=$('confetti'),desc=$('winDesc');
+    if(!overlay){resolve();return;}
+    if(desc)desc.textContent=summary||'每棵树都有了自己的帐篷。';
+    spawnConfetti(layer);
+    overlay.hidden=false;
+    overlay.setAttribute('aria-hidden','false');
+    overlay.classList.remove('playing');
+    void overlay.offsetWidth;
+    overlay.classList.add('playing');
+    let settled=false;
+    const finish=()=>{
+      if(settled)return;
+      settled=true;
+      overlay.removeEventListener('click',onClick);
+      overlay.classList.remove('playing');
+      overlay.hidden=true;
+      overlay.setAttribute('aria-hidden','true');
+      if(layer)layer.replaceChildren();
+      resolve();
+    };
+    const onClick=event=>{
+      if(settled)return;
+      if(event.target.closest('.unlock-card'))return;
+      finish();
+    };
+    overlay.addEventListener('click',onClick);
+  });
+}
+function playBoardShake(){
+  const board=document.querySelector('.play-layout');
+  if(!board)return;
+  board.classList.remove('shake');
+  void board.offsetWidth;
+  board.classList.add('shake');
+  board.addEventListener('animationend',()=>board.classList.remove('shake'),{once:true});
+}
+let failNudgeTimer=0;
+function showFailNudge(){
+  const el=$('failNudge');
+  if(!el)return;
+  el.classList.remove('show');
+  el.textContent='差一点点，努力想想！~';
+  void el.offsetWidth;
+  el.classList.add('show');
+  if(failNudgeTimer)window.clearTimeout(failNudgeTimer);
+  failNudgeTimer=window.setTimeout(()=>{
+    el.classList.remove('show');
+    el.textContent='';
+    failNudgeTimer=0;
+  },5000);
+}
+function showHint(){
+  if(busy||!level||won)return;
+  const key=p=>p.slice().sort((a,b)=>a-b).join(',');
+  const target=level.solution.tents.map(t=>({tree:t.tree,cells:t.cells.map(toIndex)}));
+  const expected=new Set(target.map(t=>key(t.cells)));
+  const misplaced=pieces.find(p=>!expected.has(key(p)));
+  if(misplaced){
+    selected=misplaced[0];render();
+    const [r,c]=toCoord(selected);
+    setStatus(`提示：检查 ${r} 行 ${c} 列附近的这件帐篷；它的位置或形状与唯一解不符。`);return;
+  }
+  const placed=new Set(pieces.map(key)),missing=target.find(t=>!placed.has(key(t.cells)));
+  if(!missing){setStatus('帐篷布局已经齐全，按确认键检查吧。');return;}
+  selected=missing.cells[0];render();
+  const locations=missing.cells.map(i=>{const [r,c]=toCoord(i);return `${r} 行 ${c} 列`;}).join(' 与 ');
+  setStatus(`提示：在 ${locations} 放置一件${missing.cells.length===2?'双':'单'}帐篷，配对 ${missing.tree[0]} 行 ${missing.tree[1]} 列的树。`);
+}
+function readGenerateParams(){
+  return difficultyForLevel(levelIndex+1);
+}
+function applyDifficulty(index){
+  const start=difficultyStarts[Math.min(difficultyStarts.length-1,Math.max(0,index))]||1;
+  const params=difficultyForLevel(start);
+  syncFormFromParams(params);
+  levelIndex=start-1;
+  if(!paramsAllowDouble(params)){
+    setDoubleUnlocked(false);
+  }
+  document.querySelectorAll('[data-difficulty]').forEach(button=>{
+    button.classList.toggle('active',Number(button.dataset.difficulty)===index);
+  });
+  render();
+  setStatus(`难度已切到「${difficultyNames[index]||difficultyNames[0]}」，下一关从第 ${String(start).padStart(3,'0')} 关开始：${params.label}。`);
+  persist();
+}
+async function newGame(){
+  if(busy)return;
+  busy=true;$('veil').hidden=false;render();
+  const nextLevel=levelIndex+1;
+  const params=difficultyForLevel(nextLevel);
+  syncFormFromParams(params);
+  setStatus(`正在生成第 ${String(nextLevel).padStart(3,'0')} 关……${params.label}`);
+  try{
+    const generated=await request('generate',{params:{
+      tree_count:params.tree_count,
+      distribution:params.distribution,
+      double_ratio:params.double_ratio,
+      require_mixed_tents:params.require_mixed_tents,
+      require_mixed_double_orientation:params.require_mixed_double_orientation
+    }});
+    level=generated;levelIndex=nextLevel;pieces=[];marks.clear();history=[];selected=-1;
+    won=false;startedAt=Date.now();finishedAt=0;revision++;
+    $('levelNumber').textContent=String(levelIndex).padStart(3,'0');
+    $('verifiedLabel').textContent='唯一解已验证';
+    const tents=level.solution.tents;
+    const dCount=tents.filter(t=>t.type==='double').length;
+    const sCount=tents.filter(t=>t.type==='single').length;
+    const allow=paramsAllowDouble(params);
+    const had=doubleUnlocked||doubleUnlockPending;
+    const newly=allow&&!had;
+    if(!allow)setDoubleUnlocked(false);
+    else if(newly)setDoubleUnlocked(true,{hold:true});
+    else setDoubleUnlocked(true);
+    $('veil').hidden=true;
+    render();
+    setStatus(`第 ${String(levelIndex).padStart(3,'0')} 关 · ${params.label}：${level.trees.length} 棵树，单帐篷 ${sCount} / 双帐篷 ${dCount}，备用 ${level.supply.extra} 件。`);
+    if(newly){
+      setStatus(`第 ${String(levelIndex).padStart(3,'0')} 关 · ${params.label}：双帐篷已出现，点击空白处收入装备栏。`);
+      await playDoubleUnlock();
+      render();
+      setStatus(`双帐篷已放入装备栏。第 ${String(levelIndex).padStart(3,'0')} 关 · ${params.label}：单帐篷 ${sCount} / 双帐篷 ${dCount}，备用 ${level.supply.extra} 件。`);
+    }
+  }catch(e){
+    $('verifiedLabel').textContent='验证未通过';
+    setStatus(e.message);
+  }
+  finally{busy=false;$('veil').hidden=true;render();persist();}
+}
+function enginePayload(){
+  if(!level)return null;
+  return {
+    id:level.id,
+    size:level.size,
+    trees:level.trees,
+    ROW:level.ROW,
+    COL:level.COL,
+    supply:level.supply,
+    parameters:level.parameters,
+    solution:level.solution,
+    verification:level.verification
+  };
+}
+function exportLevel(){
+  const data=enginePayload();
+  if(!data){$('engineOutput').textContent='还没有已验证关卡，请先生成一片森林。';return;}
+  $('engineInput').value=JSON.stringify({
+    trees:data.trees,
+    ROW:data.ROW,
+    COL:data.COL,
+    supply:data.supply,
+    solution:data.solution
+  },null,2);
+  $('engineOutput').textContent='已导出当前关卡。可直接点「枚举输入的全部解」，或修改 JSON 后再求解。';
+}
+async function solveFromEngine(){
+  const raw=$('engineInput').value.trim();
+  if(!raw){$('engineOutput').textContent='请先在输入框填写谜题 JSON，或点击「导出当前关卡」。';return;}
+  let puzzle;
+  try{puzzle=JSON.parse(raw);}
+  catch(e){$('engineOutput').textContent='JSON 解析失败：'+e.message;return;}
+  $('engineOutput').textContent='正在枚举全部解……';
+  try{
+    const result=await request('solve',{puzzle:{trees:puzzle.trees,ROW:puzzle.ROW,COL:puzzle.COL}});
+    const lines=[
+      result.complete?'枚举完成：已搜索完毕。':'枚举未完成：搜索超时，不能判定唯一性。',
+      `解数量：${result.solution_count}`,
+      `唯一：${result.unique?'是':'否'}`,
+      `搜索节点：${result.nodes}`,
+      `耗时：${result.elapsed_ms} ms`
+    ];
+    if(result.solutions&&result.solutions.length){
+      result.solutions.slice(0,20).forEach((s,i)=>{
+        lines.push('',`— 解 ${i+1} —`,s.grid.join('\n'));
+        s.tents.forEach(t=>lines.push(`帐篷${t.id} ${t.type} 树[${t.tree}] 格[${t.cells.map(c=>c.join(',')).join(' | ')}]`));
+      });
+      if(result.solutions.length>20)lines.push(`……另有 ${result.solutions.length-20} 个解未展开。`);
+    }
+    $('engineOutput').textContent=lines.join('\n');
+  }catch(e){$('engineOutput').textContent=(e.code||'ENGINE')+'：'+e.message;}
+}
+function downloadJson(){
+  const data=enginePayload();
+  const text=$('engineInput').value.trim()||(data?JSON.stringify(data,null,2):'');
+  if(!text){$('engineOutput').textContent='没有可下载的内容。';return;}
+  const blob=new Blob([text],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=(data&&data.id?data.id:'forest')+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('engineOutput').textContent='已触发 JSON 下载。';
+}
+$('grid').addEventListener('click',event=>{
+  const cell=event.target.closest('[data-index]');if(!cell)return;
+  act(Number(cell.dataset.index));
+});
+$('grid').addEventListener('contextmenu',event=>{
+  const cell=event.target.closest('[data-index]');if(!cell)return;
+  event.preventDefault();act(Number(cell.dataset.index),true);
+});
+$('grid').addEventListener('keydown',event=>{
+  const cell=event.target.closest('[data-index]');if(!cell||busy)return;
+  const index=Number(cell.dataset.index),r=Math.floor(index/6),c=index%6;
+  let next=index;
+  if(event.key==='ArrowUp')next=Math.max(0,r-1)*6+c;
+  else if(event.key==='ArrowDown')next=Math.min(5,r+1)*6+c;
+  else if(event.key==='ArrowLeft')next=r*6+Math.max(0,c-1);
+  else if(event.key==='ArrowRight')next=r*6+Math.min(5,c+1);
+  else if(event.key==='Delete'||event.key==='Backspace'){
+    event.preventDefault();act(index,true);
+    $('grid').querySelector(`[data-index='${index}']`)?.focus();return;
+  }else return;
+  event.preventDefault();selected=next;render();
+  $('grid').querySelector(`[data-index='${next}']`)?.focus();
+});
+document.querySelectorAll('[data-tool]').forEach(button=>button.addEventListener('click',()=>chooseTool(button.dataset.tool)));
+document.querySelectorAll('[data-difficulty]').forEach(button=>{
+  button.addEventListener('click',()=>applyDifficulty(Number(button.dataset.difficulty)));
+});
+$('rotateButton').addEventListener('click',rotate);
+$('undoButton').addEventListener('click',undo);
+$('clearButton').addEventListener('click',clearBoard);
+$('confirmButton').addEventListener('click',confirmBoard);
+$('hintButton').addEventListener('click',showHint);
+$('newGameButton').addEventListener('click',newGame);
+const gmNewBtn=$('newGameButtonGm');
+if(gmNewBtn)gmNewBtn.addEventListener('click',newGame);
+let brandClicks=0,brandClickTimer=0;
+const brandEl=document.querySelector('.brand');
+if(brandEl){
+  brandEl.style.cursor='pointer';
+  brandEl.title='';
+  brandEl.addEventListener('click',()=>{
+    brandClicks+=1;
+    if(brandClickTimer)window.clearTimeout(brandClickTimer);
+    brandClickTimer=window.setTimeout(()=>{brandClicks=0;},1200);
+    if(brandClicks<5)return;
+    brandClicks=0;
+    const on=!document.body.classList.contains('gm-on');
+    document.body.classList.toggle('gm-on',on);
+    document.querySelectorAll('.gm-only').forEach(el=>{
+      el.classList.toggle('gm-shown',on);
+      if(on)el.removeAttribute('hidden');
+      else el.setAttribute('hidden','');
+    });
+    setStatus(on?'GM 调试面板已显示：下一片森林、引擎工作台。':'GM 调试面板已隐藏。');
+    window.requestAnimationFrame(alignRulesPanel);
+  });
+}
+window.addEventListener('resize',()=>{
+  window.requestAnimationFrame(alignRulesPanel);
+});
+if(window.ResizeObserver){
+  const ro=new ResizeObserver(()=>alignRulesPanel());
+  const boardEl=document.querySelector('.board-card');
+  if(boardEl)ro.observe(boardEl);
+}
+$('rulesButton').addEventListener('click',()=>{
+  const panel=$('rulesPanel');
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('exportButton').addEventListener('click',exportLevel);
+$('solveButton').addEventListener('click',solveFromEngine);
+$('downloadButton').addEventListener('click',downloadJson);
+document.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||busy)return;
+  if(event.target instanceof Element&&event.target.closest('input,textarea,select,[contenteditable]'))return;
+  const key=event.key.toLowerCase();
+  if((event.ctrlKey||event.metaKey)&&key==='z'){event.preventDefault();undo();return;}
+  if(event.ctrlKey||event.metaKey||event.altKey)return;
+  if(key==='r'){event.preventDefault();rotate();}
+  else if(key==='1')chooseTool('single');
+  else if(key==='2')chooseTool('double');
+  else if(key==='3')chooseTool('mark');
+  else if(key==='4')chooseTool('erase');
+});
+$('status').setAttribute('role','status');
+$('status').setAttribute('aria-live','polite');
+setInterval(updateClock,1000);
+window.addEventListener('beforeunload',()=>{if(level||levelIndex)persist();});
+(async function boot(){
+  render();
+  const restored=await restoreSave();
+  if(!restored){
+    levelIndex=0;
+    doubleUnlocked=false;
+    doubleUnlockPending=false;
+    if(tool==='double')tool='single';
+    setDoubleUnlocked(false);
+    syncFormFromParams(difficultyForLevel(1));
+    markDifficultyButtons(1);
+    render();
+    await newGame();
+  }
+})();
+</script>
+</body>
+</html>
